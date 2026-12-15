@@ -617,6 +617,9 @@ pub struct UiState {
     /// The frame or section whose name label on the canvas is being renamed (a double-click on it).
     pub rename_label: Option<layers::Rename>,
     pub main_menu: bool,
+    /// Hosted by Bayzat Labs: Labs' own top bar carries the file name, Share and Play, so the
+    /// tab strip, the left rail and the Design panel's top bar are not drawn.
+    pub labs: bool,
     pub palette: Option<String>,
     /// The Actions palette's tab.
     pub palette_tab: menus::PaletteTab,
@@ -880,6 +883,7 @@ impl Default for UiState {
             rename_page: None,
             rename_label: None,
             main_menu: false,
+            labs: false,
             palette: None,
             palette_tab: menus::PaletteTab::All,
             palette_hi: 0,

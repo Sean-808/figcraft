@@ -101,6 +101,10 @@ pub fn start() {
                     session.live.install(Box::new(figcraft_collab_net::NetLink::new(std::sync::Arc::new(move || ctx.request_repaint()))));
                     let mut fig = FigApp::new(session, Box::new(WebServices { reduce_motion, ctx: cc.egui_ctx.clone(), host: app_bridge.clone() }));
                     fig.note_recovered(recovered);
+                    // Bayzat Labs frames the editor with `?studioOrigin=` (scripts/craft-bridge.js).
+                    if app_bridge.is_some() && query_param("studioOrigin").is_some() {
+                        fig.ui.labs = true;
+                    }
                     // A workspace opens on its files: Home ▸ Online lists the team's.
                     if workspace.is_some() {
                         fig.ui.home_view.section = figcraft_ui_egui::home::Section::Online;

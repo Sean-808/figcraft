@@ -58,13 +58,12 @@ pub struct Tokens {
     pub focus: Color32,
 }
 
-/// FigCraft's brand green for solid surfaces.
-pub const BRAND: Color32 = Color32::from_rgb(0x02, 0xDA, 0x96);
-/// Contrast-safe green for thin selection outlines and white-on-green labels.
-/// It reaches 4.5:1 on white and 3:1 on the dark canvas.
-pub const ACCENT: Color32 = Color32::from_rgb(0x00, 0x87, 0x5F);
-/// Ink on the bright green brand surface (white would not have enough contrast).
-pub const ACCENT_ON: Color32 = Color32::from_rgb(0x07, 0x35, 0x2A);
+/// Bayzat purple for solid surfaces (Bayzat Labs build).
+pub const BRAND: Color32 = Color32::from_rgb(0x96, 0x47, 0xFF);
+/// Contrast-safe purple for thin selection outlines and white-on-purple labels: 6.3:1 on white.
+pub const ACCENT: Color32 = Color32::from_rgb(0x7A, 0x2E, 0xE6);
+/// Ink on the brand purple: white reaches 4.5:1.
+pub const ACCENT_ON: Color32 = Color32::from_rgb(0xFF, 0xFF, 0xFF);
 /// Id of the canvas overlays' green for this frame ([`set_canvas_page`]).
 const CANVAS_ACCENT: &str = "figcraft-canvas-accent";
 
@@ -122,12 +121,12 @@ impl Tokens {
             field: Color32::from_rgb(0xF5, 0xF5, 0xF5),
             field_hover_border: Color32::from_rgb(0xE6, 0xE6, 0xE6),
             accent: BRAND,
-            accent_hover: Color32::from_rgb(0x00, 0xAD, 0x78),
+            accent_hover: Color32::from_rgb(0x84, 0x33, 0xF5),
             accent_on: ACCENT_ON,
-            // Darker green keeps links and labels legible on white and selected rows.
-            accent_text: Color32::from_rgb(0x00, 0x7A, 0x56),
-            selected_row: Color32::from_rgb(0xE0, 0xFB, 0xF1),
-            selected_row_child: Color32::from_rgb(0xF1, 0xFC, 0xF7),
+            // Darker purple keeps links and labels legible on white and selected rows (5.4:1+).
+            accent_text: ACCENT,
+            selected_row: Color32::from_rgb(0xF3, 0xEC, 0xFF),
+            selected_row_child: Color32::from_rgb(0xF9, 0xF5, 0xFF),
             // A shade darker than the canvas purple: 5.5:1 on white, 4.7:1 on the selected
             // component row and 5.0:1 on a hovered row (the canvas purple reaches 3.8:1 and 4.1:1).
             component: Color32::from_rgb(0x86, 0x38, 0xF0),
@@ -146,7 +145,7 @@ impl Tokens {
             menu_text: Color32::from_rgb(0xFF, 0xFF, 0xFF),
             menu_hover: ACCENT,
             menu_dim: Color32::from_rgb(0x9A, 0x9A, 0x9A),
-            focus: Color32::from_rgb(0x00, 0x7A, 0x56),
+            focus: ACCENT,
         }
     }
 
@@ -168,11 +167,11 @@ impl Tokens {
             field: Color32::from_rgb(0x38, 0x38, 0x38),
             field_hover_border: Color32::from_rgb(0x4D, 0x4D, 0x4D),
             accent: BRAND,
-            accent_hover: Color32::from_rgb(0x52, 0xE9, 0xB7),
+            accent_hover: Color32::from_rgb(0xA6, 0x6B, 0xFF),
             accent_on: ACCENT_ON,
-            accent_text: Color32::from_rgb(0x52, 0xE9, 0xB7),
-            selected_row: Color32::from_rgb(0x16, 0x42, 0x36),
-            selected_row_child: Color32::from_rgb(0x12, 0x37, 0x2D),
+            accent_text: Color32::from_rgb(0xC9, 0xA3, 0xFF),
+            selected_row: Color32::from_rgb(0x3A, 0x2A, 0x57),
+            selected_row_child: Color32::from_rgb(0x30, 0x24, 0x4A),
             // 5.4:1 on the panel, 4.6:1 on the selected component row, 4.5:1 on a hovered row
             // (the canvas purple reaches 3.1:1 and 2.7:1, #1903).
             component: Color32::from_rgb(0xD2, 0x7C, 0xFF),

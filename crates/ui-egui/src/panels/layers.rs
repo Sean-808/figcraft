@@ -182,6 +182,18 @@ pub fn left_panel(app: &mut FigApp, ui: &mut Ui) {
         return;
     }
     let t = Tokens::get(ui.ctx());
+    if app.ui.labs {
+        labs_header(app, ui, &t);
+        match app.ui.left_tab {
+            LeftTab::Assets => crate::assets_panel::show(app, ui),
+            LeftTab::Plugins => crate::dialogs::plugins_ui::docked(app, ui),
+            _ => {
+                pages(app, ui);
+                layers(app, ui);
+            }
+        }
+        return;
+    }
     let full = ui.max_rect();
     // Header: file name (or "Assets") + branch menu + collapse.
     let (head, _) = ui.allocate_exact_size(vec2(full.width(), 64.0), Sense::hover());
@@ -249,6 +261,56 @@ pub fn left_panel(app: &mut FigApp, ui: &mut Ui) {
         LeftTab::Assets => crate::assets_panel::show(app, ui),
         LeftTab::Plugins => crate::dialogs::plugins_ui::docked(app, ui),
     }
+}
+
+/// Bayzat Labs: the panel's sections as underlined tabs, as in Labs' own tab rows, with the main
+/// menu at the end. Labs' top bar carries the file name, so the panel has no file header.
+fn labs_header(app: &mut FigApp, ui: &mut Ui, t: &Tokens) {
+    let full = ui.max_rect();
+    let (head, _) = ui.allocate_exact_size(vec2(full.width(), 42.0), Sense::hover());
+    let items = [(tr("Layers"), Some(LeftTab::File)), (tr("Assets"), Some(LeftTab::Assets)), (tr("Variables"), None)];
+    let mut x = head.min.x + 16.0;
+    for (label, tab) in items {
+        let active = tab.is_some_and(|tb| tb == app.ui.left_tab);
+        let font = if active { semibold(12.5) } else { regular(12.5) };
+        let galley = ui.painter().layout_no_wrap(label.to_string(), font, t.text);
+        let r = Rect::from_min_max(pos2(x, head.min.y), pos2(x + galley.size().x, head.max.y));
+        let resp = ui.interact(r, ui.scope_id().with(("labs_tab", label)), Sense::click());
+        if tab.is_some() {
+            a11y::tab(&resp, label, active);
+        }
+        let color = if active || resp.hovered() { t.text } else { t.text_secondary };
+        ui.painter().galley(pos2(r.min.x, r.center().y - galley.size().y / 2.0), galley, color);
+        if active {
+            ui.painter().line_segment([pos2(r.min.x, head.max.y - 1.0), pos2(r.max.x, head.max.y - 1.0)], Stroke::new(2.0, t.text));
+        }
+        if resp.clicked() {
+            match tab {
+                Some(tb) => {
+                    app.ui.left_tab = tb;
+                    app.ui.versions = Default::default();
+                }
+                None => {
+                    app.ui.variables.get_or_insert_with(Default::default);
+                }
+            }
+        }
+        x = r.max.x + 22.0;
+    }
+    // The main menu (File, Edit, View…), which the rail's logo opens elsewhere.
+    let mr = Rect::from_center_size(pos2(head.max.x - 22.0, head.center().y), vec2(28.0, 28.0));
+    let mresp = ui.interact(mr, ui.scope_id().with("labs_main_menu"), Sense::click()).tip(tr("Main menu"));
+    if mresp.hovered() || app.ui.main_menu {
+        ui.painter().rect_filled(mr, CornerRadius::same(6), t.hover);
+    }
+    icons::paint(ui.painter(), crate::widgets::icon_glyph_rect(mr), Icon::Menu, t.icon);
+    if mresp.clicked() {
+        app.ui.main_menu = !app.ui.main_menu;
+    }
+    if app.ui.main_menu {
+        a11y::popup(&mut app.ui.nav, mresp.id, crate::menus::main_menu_id());
+    }
+    ui.painter().line_segment([head.left_bottom(), head.right_bottom()], Stroke::new(1.0, t.border));
 }
 
 /// Branch and version control trigger below the file name: shows Main or the active branch,

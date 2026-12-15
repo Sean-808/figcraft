@@ -142,6 +142,8 @@ impl FigApp {
             self.ui.ui_scale = plan;
         }
         let dark = match self.session.prefs.theme.as_str() {
+            // Bayzat Labs pages are light.
+            _ if self.ui.labs => false,
             "dark" => true,
             // The active visuals were set by us last frame (possibly for a manual theme). Read the
             // integration's OS theme; winit reports none on Linux and the BSDs, where the platform
@@ -269,7 +271,7 @@ impl FigApp {
         tabs::relink_presents(self);
         // A window that only presents has no tabs to go to (crate::view_only).
         let view_only = self.ui.view_only.is_some();
-        if !view_only {
+        if !view_only && !self.ui.labs {
             tabs::tab_bar(self, ui);
         }
         // Control/window work and this pass's physical tab click may have replaced the owner.
@@ -349,7 +351,8 @@ impl FigApp {
                 .frame(egui::Frame::NONE.fill(t.panel))
                 .show(ui, |ui| motion::timeline::panel(self, ui));
         }
-        let rail_shown = !hidden && !minimized && (!narrow || mobile == Some(MobilePanel::Left));
+        // Bayzat Labs: the left panel's own tabs replace the rail.
+        let rail_shown = !self.ui.labs && !hidden && !minimized && (!narrow || mobile == Some(MobilePanel::Left));
         if rail_shown && self.session.prefs.nav_bar_auto_hide {
             self.nav_bar_peek(&ctx, ui.available_rect_before_wrap(), mirrored);
         } else {
