@@ -618,7 +618,7 @@ pub struct UiState {
     pub rename_label: Option<layers::Rename>,
     pub main_menu: bool,
     /// Hosted by Bayzat Labs: Labs' own top bar carries the file name, Share and Play, so the
-    /// tab strip, the left rail and the Design panel's top bar are not drawn.
+    /// left rail, the Design panel's top bar and the tab strip's bell and theme toggle are not drawn.
     pub labs: bool,
     pub palette: Option<String>,
     /// The Actions palette's tab.

@@ -267,12 +267,12 @@ pub fn left_panel(app: &mut FigApp, ui: &mut Ui) {
 /// menu at the end. Labs' top bar carries the file name, so the panel has no file header.
 fn labs_header(app: &mut FigApp, ui: &mut Ui, t: &Tokens) {
     let full = ui.max_rect();
-    let (head, _) = ui.allocate_exact_size(vec2(full.width(), 42.0), Sense::hover());
+    let (head, _) = ui.allocate_exact_size(vec2(full.width(), 38.0), Sense::hover());
     let items = [(tr("Layers"), Some(LeftTab::File)), (tr("Assets"), Some(LeftTab::Assets)), (tr("Variables"), None)];
     let mut x = head.min.x + 16.0;
     for (label, tab) in items {
         let active = tab.is_some_and(|tb| tb == app.ui.left_tab);
-        let font = if active { semibold(12.5) } else { regular(12.5) };
+        let font = if active { semibold(11.0) } else { regular(11.0) };
         let galley = ui.painter().layout_no_wrap(label.to_string(), font, t.text);
         let r = Rect::from_min_max(pos2(x, head.min.y), pos2(x + galley.size().x, head.max.y));
         let resp = ui.interact(r, ui.scope_id().with(("labs_tab", label)), Sense::click());
@@ -295,10 +295,10 @@ fn labs_header(app: &mut FigApp, ui: &mut Ui, t: &Tokens) {
                 }
             }
         }
-        x = r.max.x + 22.0;
+        x = r.max.x + 16.0;
     }
     // The main menu (File, Edit, View…), which the rail's logo opens elsewhere.
-    let mr = Rect::from_center_size(pos2(head.max.x - 22.0, head.center().y), vec2(28.0, 28.0));
+    let mr = Rect::from_center_size(pos2(head.max.x - 20.0, head.center().y), vec2(24.0, 24.0));
     let mresp = ui.interact(mr, ui.scope_id().with("labs_main_menu"), Sense::click()).tip(tr("Main menu"));
     if mresp.hovered() || app.ui.main_menu {
         ui.painter().rect_filled(mr, CornerRadius::same(6), t.hover);

@@ -264,8 +264,13 @@ pub fn tab_bar(app: &mut FigApp, ui: &mut Ui) {
             app.run("file.new", json!({}));
             app.ui.home = false;
         }
-        let theme_r = theme_toggle(app, ui, &t, rect, buttons_w);
-        let bell_r = crate::notices::bell(app, ui, &t, theme_r.center() - vec2(BELL_ROOM, 0.0), BAR_BUTTON, BAR_ICON);
+        // Bayzat Labs keeps the file tabs but not the bell or theme toggle (its pages are light).
+        let bell_r = if app.ui.labs {
+            Rect::from_min_max(pos2(rect.max.x - buttons_w, rect.min.y), pos2(rect.max.x - buttons_w, rect.max.y))
+        } else {
+            let theme_r = theme_toggle(app, ui, &t, rect, buttons_w);
+            crate::notices::bell(app, ui, &t, theme_r.center() - vec2(BELL_ROOM, 0.0), BAR_BUTTON, BAR_ICON)
+        };
         if app.ui.title_bar != TitleBar::Native {
             drag_free_space(ui, rect, nr.max.x, bell_r.min.x);
         }

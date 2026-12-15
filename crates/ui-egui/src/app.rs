@@ -271,7 +271,7 @@ impl FigApp {
         tabs::relink_presents(self);
         // A window that only presents has no tabs to go to (crate::view_only).
         let view_only = self.ui.view_only.is_some();
-        if !view_only && !self.ui.labs {
+        if !view_only {
             tabs::tab_bar(self, ui);
         }
         // Control/window work and this pass's physical tab click may have replaced the owner.

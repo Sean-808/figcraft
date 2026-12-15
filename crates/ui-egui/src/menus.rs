@@ -433,7 +433,7 @@ pub fn popups(app: &mut FigApp, ctx: &egui::Context) {
     if app.ui.main_menu {
         let mut close = false;
         let area = egui::Area::new(main_menu_id())
-            .fixed_pos(if app.ui.labs { pos2(8.0, 46.0) } else { pos2(8.0, crate::tabs::HEIGHT + 48.0) })
+            .fixed_pos(if app.ui.labs { pos2(8.0, crate::tabs::HEIGHT + 40.0) } else { pos2(8.0, crate::tabs::HEIGHT + 48.0) })
             .order(egui::Order::Foreground)
             .constrain_to(tree::vertical_bounds(ctx))
             .show(ctx, |ui| {
